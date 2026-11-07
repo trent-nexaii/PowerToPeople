@@ -22,7 +22,7 @@ test('browser signup uses native POST and the provider success redirect', async 
   t.after(() => browser.close());
 
   for (const width of [1280, 390]) {
-    for (const outcome of ['accepted', 'forbidden', 'activation', 'stalled', 'blocked-navigation']) {
+    for (const outcome of ['accepted', 'captcha', 'forbidden', 'activation', 'stalled', 'blocked-navigation']) {
       await t.test(`${width}px ${outcome}`, async () => {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
         try {
@@ -42,7 +42,7 @@ test('browser signup uses native POST and the provider success redirect', async 
             assert.equal(fields.get('email'), 'reader@example.com');
             assert.equal(fields.get('_replyto'), 'reader@example.com');
             assert.equal(fields.get('_subject'), 'New sign-up for Power to the People');
-            assert.equal(fields.get('_captcha'), 'false');
+            assert.equal(fields.has('_captcha'), false, 'Keep FormSubmit default CAPTCHA enabled');
             assert.equal(fields.get('_next'), origin + '/?source=test&signup=success#signup');
             if (outcome === 'stalled') return; // Leave navigation pending.
             if (outcome === 'accepted') {

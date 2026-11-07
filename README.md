@@ -137,7 +137,17 @@ Notes:
 3. Save the file and publish it to Netlify. Sign-ups then appear under **Forms** in your Netlify site dashboard.
 4. To have each sign-up emailed, open **Site configuration → Forms → Form notifications**, choose **Email notification**, and enter the address that should receive them. The address is stored in Netlify, not in the page.
 
-Either way, the form already includes a hidden "honeypot" field that catches most automated spam, so no CAPTCHA is needed.
+The form includes a hidden honeypot field. This is not server-side reCAPTCHA verification.
+
+### reCAPTCHA configuration status
+
+The supplied public site key is `6LfrWRUuAAAAAN2Q-ypEEC5qDJ4Qetyi9brzHngw`. The owner believes it is a v2 challenge key; confirm the exact key type and the registered production hostnames in Google reCAPTCHA Admin before integration.
+
+The current FormSubmit flow uses the relay's default hosted CAPTCHA: the page does not send `_captcha=false`. After a valid click on “Notify me when it's available”, the browser posts to FormSubmit, where the visitor completes its challenge before the relay accepts the submission and redirects to the thank-you message. Verification is managed by FormSubmit, not by this static website. Live challenge and email delivery must be checked on the deployed HTTPS site; automated tests intercept the relay and do not exercise Google or send email.
+
+The supplied key is recorded here only and is not used by FormSubmit's managed challenge. No Google scripts, widgets, or secret keys are added to this page. The optional Apps Script and Netlify alternatives have not been configured for CAPTCHA verification.
+
+To use this key, first confirm a supported way for the receiving service to verify its tokens, or configure a backend that verifies them with Google's matching server-side credentials before accepting a signup. Store credentials only in server-side settings, never in this page or repository. Verify the allowed domains in Google Admin, then test successful, missing, invalid, and expired tokens and service errors. Required verification must reject failures securely. Do not add a separate client-side challenge using this key until its receiving service and credentials are configured. The email-app fallback remains available and does not have CAPTCHA verification.
 
 ---
 
