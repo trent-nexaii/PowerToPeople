@@ -72,7 +72,7 @@ test('browser signup uses native POST and the provider success redirect', async 
           if (outcome === 'accepted') {
             await page.locator('#thanks').waitFor({ state: 'visible' });
             assert.match(await page.locator('#thanks').innerText(), /thank you for signing up!/i);
-            assert.match(await page.locator('#thanks').innerText(), /November 2026/);
+            assert.match(await page.locator('#thanks').innerText(), /February 2027/);
             assert.equal(await page.locator('#email-error').isVisible(), false);
             assert.equal(await page.locator('#notify-form').isVisible(), false);
             assert.equal(page.url(), origin + '/?source=test#signup');
